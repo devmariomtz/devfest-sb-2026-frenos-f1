@@ -39,7 +39,8 @@ app.get('/', (req, res) => {
 // =========================================================================
 app.get('/buscar', (req, res) => {
   const q = req.query.q || '';
-  res.send('<h1>Resultados de busqueda para: ' + q + '</h1>');
+  
+  res.send('<h1>Resultados de busqueda para: ' + '</h1>');
 });
 
 // =========================================================================

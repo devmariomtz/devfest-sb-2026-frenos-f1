@@ -1,0 +1,12 @@
+rules:
+  - id: devfest-no-exec-user-input
+    pattern: exec(...)
+    message: "Evita child_process.exec() por riesgo de Command Injection (OWASP A05:2025). Usa una lista blanca segura."
+    languages: [javascript]
+    severity: ERROR
+
+  - id: devfest-no-raw-html-res-send
+    pattern: res.send("..." + $INPUT + "...")
+    message: "Posible Cross-Site Scripting (XSS) reflejado al concatenar entrada en HTML (OWASP A05:2025). Devuelve JSON o usa escape contextual."
+    languages: [javascript]
+    severity: ERROR
