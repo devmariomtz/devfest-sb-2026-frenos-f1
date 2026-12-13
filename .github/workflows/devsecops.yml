@@ -37,7 +37,8 @@ jobs:
         run: |
           semgrep scan \
             --config p/owasp-top-ten \
-            --config p/javascript 
+            --config p/javascript
+            --config .semgrep/rules.yml \ 
             yml \
             --error \
             src/
