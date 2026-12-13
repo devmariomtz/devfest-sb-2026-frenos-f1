@@ -1,0 +1,22 @@
+name: "F1 DevSecOps"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  secrets-scan-gitleaks:
+    name: scan secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v6
+
+      - name: Escanear credenciales expuestas en src/
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            dir /workspace/src --redact --verbose --no-banner
