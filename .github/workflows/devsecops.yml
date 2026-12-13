@@ -20,3 +20,26 @@ jobs:
             -v "${{ github.workspace }}:/workspace" \
             ghcr.io/gitleaks/gitleaks:v8.30.1 \
             dir /workspace/src --redact --verbose --no-banner
+
+  sast-semgrep:
+    name: 2. Analisis Estatico SAST (Semgrep)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v6
+
+      - name: Configurar directorio seguro de Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Ejecutar Semgrep (OWASP Top 10 + JS + Reglas Locales)
+        run: |
+          semgrep scan \
+            --config p/owasp-top-ten \
+            --config p/javascript \
+            --config .semgrep/rules.yml \
+            --error \
+            src/
+
+
