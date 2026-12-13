@@ -1,0 +1,13 @@
+{
+  "name": "devfest-sb-2026-frenos-f1",
+  "version": "1.0.0",
+  "description": "App demo con 3 vulnerabilidades controladas para taller DevSecOps - DevFest Santa Barbara 2026",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  }
+}
