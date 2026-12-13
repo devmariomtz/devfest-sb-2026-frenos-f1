@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 3000;
 // VULNERABILIDAD 1 (SECRETOS - Gitleaks): Credencial quemada en codigo
 // TODO [Bloque 4]: Reemplazar por process.env.PAYMENT_API_KEY || ''
 // =========================================================================
-const PAYMENT_API_KEY = "df26_live_9kLmZ2pQ7rT4wX1yB6cV8nD3fG5jS0aH";
+// const PAYMENT_API_KEY = "df26_live_9kLmZ2pQ7rT4wX1yB6cV8nD3fG5jS0aH";
 
 app.get('/', (req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
