@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar codigo fuente
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
 
       - name: Escanear credenciales expuestas en src/
         run: |
@@ -28,7 +28,7 @@ jobs:
       image: semgrep/semgrep
     steps:
       - name: Descargar codigo fuente
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
 
       - name: Configurar directorio seguro de Git
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
